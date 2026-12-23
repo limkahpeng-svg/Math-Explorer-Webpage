@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Qifa Math Explorers</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Load Google Font: Inter & Fredoka for friendly math explorer headers -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fbff;
+            background-image:
+                linear-gradient(to right, rgba(37, 99, 235, 0.04) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(37, 99, 235, 0.05) 1px, transparent 1px);
+            background-size: 28px 28px;
+            overflow-x: hidden;
+        }
+        .font-display {
+            font-family: 'Fredoka', 'Inter', sans-serif;
+        }
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-10px) rotate(4deg); }
+        }
+        @keyframes floatReverse {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(10px) rotate(-4deg); }
+        }
+        .animate-float {
+            animation: floatSlow 5s ease-in-out infinite;
+        }
+        .animate-float-reverse {
+            animation: floatReverse 6s ease-in-out infinite;
+        }
+        .manipulative-btn {
+            transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+        }
+        .manipulative-btn:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 14px 28px -8px rgba(37, 99, 235, 0.2);
+        }
+        .manipulative-btn:active {
+            transform: translateY(-1px);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between relative text-slate-900">
+
+    <!-- Subtle Floating Math Symbols in Background -->
+    <div class="pointer-events-none fixed inset-0 overflow-hidden z-0 opacity-20 select-none" aria-hidden="true">
+        <span class="absolute top-12 left-[6%] text-5xl font-display font-bold text-blue-500 animate-float">π</span>
+        <span class="absolute top-24 right-[8%] text-4xl font-display font-bold text-amber-500 animate-float-reverse">∑</span>
+        <span class="absolute top-1/3 left-[12%] text-4xl font-display font-bold text-emerald-500 animate-float-reverse">∞</span>
+        <span class="absolute top-1/3 right-[12%] text-5xl font-display font-bold text-indigo-500 animate-float">△</span>
+        <span class="absolute bottom-52 left-[4%] text-3xl font-display font-bold text-sky-500 animate-float">+</span>
+        <span class="absolute bottom-56 right-[5%] text-4xl font-display font-bold text-blue-400 animate-float-reverse">÷</span>
+    </div>
+
+    <!-- Central Header with Flanking Manipulative Buttons -->
+    <header class="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 sm:pt-12 pb-4">
+        <div class="grid grid-cols-1 lg:grid-cols-[1fr_auto_1fr] items-center gap-6 lg:gap-8">
+
+            <!-- Left Button: Lower Primary Manipulative (P1 to P3) -->
+            <div class="flex justify-center lg:justify-end order-2 lg:order-1">
+                <a href="https://limkahpeng-svg.github.io/Lower-Primary-Manipulative_updated1/"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="manipulative-btn group flex items-center gap-3.5 bg-white/90 backdrop-blur-md border-2 border-sky-200 hover:border-blue-500 rounded-2xl px-5 py-4 shadow-md w-full max-w-xs lg:w-auto">
+                    <div class="flex-shrink-0 w-12 h-12 rounded-xl bg-gradient-to-br from-sky-400 to-blue-600 flex items-center justify-center text-white shadow-inner">
+                        <!-- Building Blocks Icon -->
+                        <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="3" y="13" width="7" height="7" rx="1.5"/>
+                            <rect x="14" y="13" width="7" height="7" rx="1.5"/>
+                            <rect x="8.5" y="4" width="7" height="7" rx="1.5"/>
+                        </svg>
+                    </div>
+                    <div class="text-left">
+                        <div class="font-display font-bold text-slate-800 group-hover:text-blue-700 text-base leading-tight">
+                            Lower Primary Manipulative
+                        </div>
+                        <div class="text-xs font-semibold text-blue-600 mt-0.5">
+                            (P1 to P3)
+                        </div>
+                    </div>
+                </a>
+            </div>
+
+            <!-- Center Title Block -->
+            <div class="text-center order-1 lg:order-2 px-2">
+                <div class="inline-flex items-center gap-2 bg-white/90 backdrop-blur-sm border border-blue-200 rounded-full px-4 py-1.5 shadow-sm mb-4">
+                    <span class="text-base" aria-hidden="true">✨</span>
+                    <span class="text-sm font-semibold text-blue-700 tracking-wide">Welcome Young Mathematicians!</span>
+                </div>
+                <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-bold text-slate-900 tracking-tight leading-[1.12]">
+                    Explore the Magic of<br>
+                    Math at <span class="text-blue-700">Qifa</span>
+                </h1>
+            </div>
+
+            <!-- Right Button: Upper Primary Manipulative (P4 to P6) -->
+            <div class="flex justify-center lg:justify-start order-3">
+                <a href="https://limkahpeng-svg.github.io/Upper-Primary-Manipulative_updated1/"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="manipulative-btn group flex items-center gap-3.5 bg-white/90 backdrop-blur-md border-2 border-indigo-200 hover:border-indigo-500 rounded-2xl px-5 py-4 shadow-md w-full max-w-xs lg:w-auto">
+                    <div class="flex-shrink-0 w-12 h-12 rounded-xl bg-gradient-to-br from-indigo-500 to-blue-700 flex items-center justify-center text-white shadow-inner">
+                        <!-- Geometry Compass Icon -->
+                        <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="5" r="2"/>
+                            <path d="M10.5 6.8 5 20"/>
+                            <path d="M13.5 6.8 19 20"/>
+                            <path d="M7.5 14a7 7 0 0 0 9 0"/>
+                        </svg>
+                    </div>
+                    <div class="text-left">
+                        <div class="font-display font-bold text-slate-800 group-hover:text-indigo-700 text-base leading-tight">
+                            Upper Primary Manipulative
+                        </div>
+                        <div class="text-xs font-semibold text-indigo-600 mt-0.5">
+                            (P4 to P6)
+                        </div>
+                    </div>
+                </a>
+            </div>
+
+        </div>
+    </header>
+
+    <!-- Full-Body Diverse Manga-Styled Qifa Primary School Pupils (PE Attire, No Headgear, White Shoes) -->
+    <main class="relative z-10 w-full flex-grow flex items-end justify-center mt-2">
+        <div class="w-full max-w-7xl mx-auto px-2 sm:px-4">
+            <svg viewBox="0 0 1200 470" class="w-full h-auto block" role="img" aria-label="Six diverse manga-styled Qifa Primary School pupils in PE attire">
+                <!-- Ground Line -->
+                <line x1="20" y1="438" x2="1180" y2="438" stroke="#cbd5e1" stroke-width="3" stroke-dasharray="10 10" stroke-linecap="round"/>
+
+                <!-- Small Ground Petals/Confetti Accents -->
+                <ellipse cx="145" cy="450" rx="8" ry="4" fill="#bfdbfe" opacity="0.8"/>
+                <ellipse cx="420" cy="452" rx="7" ry="3.5" fill="#fde68a" opacity="0.8"/>
+                <ellipse cx="780" cy="448" rx="8" ry="4" fill="#bfdbfe" opacity="0.8"/>
+                <ellipse cx="1015" cy="452" rx="7" ry="3.5" fill="#fecdd3" opacity="0.8"/>
+
+                <!-- =========================================================
+                     BACK ROW PUPIL 1 (Left-Center): Boy smiling joyfully
+                     ========================================================= -->
+                <g transform="translate(275, -18) scale(0.86)">
+                    <!-- Ground Shadow -->
+                    <ellipse cx="130" cy="462" rx="52" ry="10" fill="#cbd5e1" opacity="0.55"/>
+                    <!-- Legs & White Socks & White Shoes -->
+                    <rect x="98" y="340" width="22" height="96" rx="8" fill="#FDE2CC" stroke="#1E293B" stroke-width="3.5"/>
+                    <rect x="142" y="340" width="22" height="96" rx="8" fill="#FDE2CC" stroke="#1E293B" stroke-width="3.5"/>
+                    <rect x="97" y="400" width="24" height="36" fill="#FFFFFF" stroke="#1E293B" stroke-width="3"/>
+                    <rect x="141" y="400" width="24" height="36" fill="#FFFFFF" stroke="#1E293B" stroke-width="3"/>
+                    <ellipse cx="107" cy="444" rx="19" ry="10" fill="#FFFFFF" stroke="#1E293B" stroke-width="3"/>
+                    <ellipse cx="155" cy="444" rx="19" ry="10" fill="#FFFFFF" stroke="#1E293B" stroke-width="3"/>
+                    <!-- Qifa Bright Blue PE Shorts -->
+                    <path d="M84,292 L176,292 L182,354 L132,354 L130,322 L128,354 L78,354 Z" fill="#0284C7" stroke="#1E293B" stroke-width="3.5" stroke-linejoin="round"/>
+                    <line x1="84" y1="304" x2="176" y2="304" stroke="#0369A1" stroke-width="3"/>
+                    <circle cx="164" cy="340" r="5.5" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.8"/>
+                    <!-- White PE Polo T-shirt -->
+                    <path d="M82,198 L178,198 L178,292 L82,292 Z" fill="#FFFFFF" stroke="#1E293B" stroke-width="3.5" stroke-linejoin="round"/>
+                    <!-- Blue Polo Collar & Placket -->
+                    <path d="M98,198 L130,224 L162,198 L146,198 L130,210 L114,198 Z" fill="#0284C7" stroke="#1E293B" stroke-width="2.5" stroke-linejoin="round"/>
+                    <line x1="130" y1="224" x2="130" y2="244" stroke="#1E293B" stroke-width="2.5"/>
+                    <!-- Name Tag & Round Qifa School Crest -->
+                    <rect x="142" y="226" width="24" height="7" rx="1.5" fill="#E2E8F0" stroke="#1E293B" stroke-width="1.8"/>
+                    <circle cx="154" cy="248" r="10.5" fill="#FFFFFF" stroke="#1E293B" stroke-width="2"/>
+                    <circle cx="154" cy="248" r="6" fill="#0284C7"/>
+                    <!-- Arms -->
+                    <path d="M82,204 L58,270 L78,280 L94,226" fill="#FFFFFF" stroke="#1E293B" stroke-width="3.5" stroke-linejoin="round"/>
+                    <circle cx="68" cy="276" r="11" fill="#FDE2CC" stroke="#1E293B" stroke-width="3"/>
+                    <path d="M178,204 L202,270 L182,280 L166,226" fill="#FFFFFF" stroke="#1E293B" stroke-width="3.5" stroke-linejoin="round"/>
+                    <circle cx="192" cy="276" r="11" fill="#FDE2CC" stroke="#1E293B" stroke-width="3"/>
+                    <!-- Neck & Head -->
+                    <rect x="118" y="176" width="24" height="24" fill="#FDE2CC" stroke="#1E293B" stroke-width="3"/>
+                    <circle cx="130" cy="134" r="52" fill="#FDE2CC" stroke="#1E293B" stroke-width="3.5"/>
+                    <!-- Hair (No Hat) -->
+                    <path d="M78,128 Q78,72 130,72 Q182,72 182,128 Q170,104 156,118 Q144,96 130,114 Q116,96 104,118 Q90,104 78,128 Z" fill="#1E293B" stroke="#1E293B" stroke-width="2.5"/>
+                    <!-- Happy Closed Eyes & Wide Smile -->
+                    <path d="M98,136 Q108,124 118,136" fill="none" stroke="#1E293B" stroke-width="3.5" stroke-linecap="round"/>
+                    <path d="M142,136 Q152,124 162,136" fill="none" stroke="#1E293B" stroke-width="3.5" stroke-linecap="round"/>
+                    <ellipse cx="94" cy="148" rx="8" ry="4" fill="#FCA5A5" opacity="0.65"/>
+                    <ellipse cx="166" cy="148" rx="8" ry="4" fill="#FCA5A5" opacity="0.65"/>
+                    <path d="M114,154 Q130,180 146,154 Z" fill="#F43F5E" stroke="#1E293B" stroke-width="2.8" stroke-linejoin="round"/>
+                </g>
+
+                <!-- =========================================================
+                     BACK ROW PUPIL 2 (Right-Center): Girl with pigtails
+                     ========================================================= -->
+                <g transform="translate(525, -20) scale(0.86)">
+                    <ellipse cx="130" cy="462" rx="52" ry="10" fill="#cbd5e1" opacity="0.55"/>
+                    <!-- Pigtails -->
+                    <path d="M84,120 Q50,130 56,168 Q78,162 84,136 Z" fill="#5C3A21" stroke="#1E293B" stroke-width="3"/>
+                    <path d="M176,120 Q210,130 204,168 Q182,162 176,136 Z" fill="#5C3A21" stroke="#1E293B" stroke-width="3"/>
+                    <!-- Legs & White Socks & White Shoes -->
+                    <rect x="98" y="340" width="22" height="96" rx="8" fill="#FCE0C8" stroke="#1E293B" stroke-width="3.5"/>
+                    <rect x="142" y="340" width="22" height="96" rx="8" fill="#FCE0C8" stroke="#1E293B" stroke-width="3.5"/>
+                    <rect x="97" y="400" width="24" height="36" fill="#FFFFFF" stroke="#1E293B" stroke-width="3"/>
+                    <rect x="141" y="400" width="24" height="36" fill="#FFFFFF" stroke="#1E293B" stroke-width="3"/>
+                    <ellipse cx="107" cy="444" rx="19" ry="10" fill="#FFFFFF" stroke="#1E293B" stroke-width="3"/>
+                    <ellipse cx="155" cy="444" rx="19" ry="10" fill="#FFFFFF" stroke="#1E293B" stroke-width="3"/>
+                    <!-- Qifa Bright Blue PE Shorts -->
+                    <path d="M84,292 L176,292 L182,354 L132,354 L130,322 L128,354 L78,354 Z" fill="#0284C7" stroke="#1E293B" stroke-width="3.5" stroke-linejoin="round"/>
+                    <line x1="84" y1="304" x2="176" y2="304" stroke="#0369A1" stroke-width="3"/>
+                    <circle cx="164" cy="340" r="5.5" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.8"/>
+                    <!-- White PE Polo T-shirt -->
+                    <path d="M82,198 L178,198 L178,292 L82,292 Z" fill="#FFFFFF" stroke="#1E293B" stroke-width="3.5" stroke-linejoin="round"/>
+                    <path d="M98,198 L130,224 L162,198 L146,198 L130,210 L114,198 Z" fill="#0284C7" stroke="#1E293B" stroke-width="2.5" stroke-linejoin="round"/>
+                    <line x1="130" y1="224" x2="130" y2="244" stroke="#1E293B" stroke-width="2.5"/>
+                    <rect x="142" y="226" width="24" height="7" rx="1.5" fill="#E2E8F0" stroke="#1E293B" stroke-width="1.8"/>
+                    <circle cx="154" cy="248" r="10.5" fill="#FFFFFF" stroke="#1E293B" stroke-width="2"/>
+                    <circle cx="154" cy="248" r="6" fill="#0284C7"/>
+                    <!-- Arms -->
+                    <path d="M82,204 L58,270 L78,280 L94,226" fill="#FFFFFF" stroke="#1E293B" stroke-width="3.5" stroke-linejoin="round"/>
+                    <circle cx="68" cy="276" r="11" fill="#FCE0C8" stroke="#1E293B" stroke-width="3"/>
+                    <path d="M178,204 L202,270 L182,280 L166,226" fill="#FFFFFF" stroke="#1E293B" stroke-width="3.5" stroke-linejoin="round"/>
+                    <circle cx="192" cy="276" r="11" fill="#FCE0C8" stroke="#1E293B" stroke-width="3"/>
+                    <!-- Head -->
+                    <rect x="118" y="176" width="24" height="24" fill="#FCE0C8" stroke="#1E293B" stroke-width="3"/>
+                    <circle cx="130" cy="134" r="52" fill="#FCE0C8" stroke="#1E293B" stroke-width="3.5"/>
+                    <path d="M78,128 Q78,72 130,72 Q182,72 182,128 Q166,108 150,120 Q138,100 130,118 Q118,100 108,120 Q92,108 78,128 Z" fill="#5C3A21" stroke="#1E293B" stroke-width="2.5"/>
+                    <!-- Happy Eyes & Smile -->
+                    <path d="M98,136 Q108,124 118,136" fill="none" stroke="#1E293B" stroke-width="3.5" stroke-linecap="round"/>
+                    <path d="M142,136 Q152,124 162,136" fill="none" stroke="#1E293B" stroke-width="3.5" stroke-linecap="round"/>
+                    <ellipse cx="94" cy="148" rx="8" ry="4" fill="#FCA5A5" opacity="0.65"/>
+                    <ellipse cx="166" cy="148" rx="8" ry="4" fill="#FCA5A5" opacity="0.65"/>
+                    <path d="M114,154 Q130,180 146,154 Z" fill="#F43F5E" stroke="#1E293B" stroke-width="2.8" stroke-linejoin="round"/>
+                </g>
+
+                <!-- =========================================================
+                     FRONT ROW PUPIL 1 (Far Left): Waving Chinese Boy
+                     ========================================================= -->
+                <g transform="translate(175, 0) scale(0.97)">
+                    <ellipse cx="130" cy="458" rx="64" ry="12" fill="#cbd5e1" opacity="0.65"/>
+                    <!-- Legs & White Socks & White Shoes -->
+                    <rect x="94" y="340" width="24" height="100" rx="8" fill="#FDE2CC" stroke="#1E293B" stroke-width="3.5"/>
+                    <rect x="142" y="340" width="24" height="100" rx="8" fill="#FDE2CC" stroke="#1E293B" stroke-width="3.5"/>
+                    <!-- White Socks -->
+                    <rect x="93" y="405" width="26" height="36" fill="#FFFFFF" stroke="#1E293B" stroke-width="3"/>
+                    <rect x="141" y="405" width="26" height="36" fill="#FFFFFF" stroke="#1E293B" stroke-width="3"/>
+                    <!-- White School Shoes -->
+                    <path d="M82,448 Q106,435 126,448 L126,460 L82,460 Z" fill="#FFFFFF" stroke="#1E293B" stroke-width="3"/>
+                    <path d="M136,448 Q160,435 180,448 L180,460 L136,460 Z" fill="#FFFFFF" stroke="#1E293B" stroke-width="3"/>
+                    <!-- Qifa Bright Blue PE Shorts -->
+                    <path d="M80,290 L180,290 L186,356 L133,356 L130,322 L127,356 L74,356 Z" fill="#0284C7" stroke="#1E293B" stroke-width="3.5" stroke-linejoin="round"/>
+                    <line x1="80" y1="302" x2="180" y2="302" stroke="#0369A1" stroke-width="3"/>
+                    <circle cx="166" cy="340" r="6" fill="#FFFFFF" stroke="#1E293B" stroke-width="2"/>
+                    <!-- White PE Polo T-shirt -->
+                    <path d="M80,196 L180,196 L180,290 L80,290 Z" fill="#FFFFFF" stroke="#1E293B" stroke-width="3.5" stroke-linejoin="round"/>
+                    <path d="M98,196 L130,224 L162,196 L146,196 L130,210 L114,196 Z" fill="#0284C7" stroke="#1E293B" stroke-width="2.5" stroke-linejoin="round"/>
+                    <line x1="130" y1="224" x2="130" y2="246" stroke="#1E293B" stroke-width="2.5"/>
+                    <rect x="142" y="226" width="26" height="8" rx="1.5" fill="#E2E8F0" stroke="#1E293B" stroke-width="1.8"/>
+                    <circle cx="155" cy="250" r="11" fill="#FFFFFF" stroke="#1E293B" stroke-width="2"/>
+                    <circle cx="155" cy="250" r="6.5" fill="#0284C7"/>
+                    <!-- Waving Left Arm -->
+                    <path d="M80,204 L36,158 L54,142 L94,194" fill="#FFFFFF" stroke="#1E293B" stroke-width="3.5" stroke-linejoin="round"/>
+                    <circle cx="42" cy="144" r="13" fill="#FDE2CC" stroke="#1E293B" stroke-width="3"/>
+                    <!-- Waving Motion Lines -->
+                    <path d="M18,136 Q12,126 18,116" fill="none" stroke="#64748b" stroke-width="2.5" stroke-linecap="round"/>
+                    <path d="M26,120 Q28,112 36,108" fill="none" stroke="#64748b" stroke-width="2.5" stroke-linecap="round"/>
+                    <!-- Right Arm -->
+                    <path d="M180,204 L204,268 L184,278 L166,224" fill="#FFFFFF" stroke="#1E293B" stroke-width="3.5" stroke-linejoin="round"/>
+                    <circle cx="194" cy="276" r="12" fill="#FDE2CC" stroke="#1E293B" stroke-width="3"/>
+                    <!-- Neck & Head -->
+                    <rect x="118" y="172" width="24" height="26" fill="#FDE2CC" stroke="#1E293B" stroke-width="3"/>
+                    <circle cx="130" cy="128" r="54" fill="#FDE2CC" stroke="#1E293B" stroke-width="3.5"/>
+                    <!-- Manga Hair (No Hat) -->
+                    <path d="M74,126 Q74,64 130,64 Q186,64 186,126 Q172,98 158,114 Q146,90 130,112 Q116,90 102,114 Q88,98 74,126 Z" fill="#1E293B" stroke="#1E293B" stroke-width="2.5"/>
+                    <!-- Expressive Manga Eyes -->
+                    <ellipse cx="106" cy="130" rx="11" ry="13" fill="#1E293B"/>
+                    <circle cx="110" cy="125" r="4" fill="#FFFFFF"/>
+                    <circle cx="103" cy="135" r="2" fill="#FFFFFF"/>
+                    <ellipse cx="154" cy="130" rx="11" ry="13" fill="#1E293B"/>
+                    <circle cx="158" cy="125" r="4" fill="#FFFFFF"/>
+                    <circle cx="151" cy="135" r="2" fill="#FFFFFF"/>
+                    <ellipse cx="90" cy="146" rx="9" ry="4.5" fill="#FCA5A5" opacity="0.6"/>
+                    <ellipse cx="170" cy="146" rx="9" ry="4.5" fill="#FCA5A5" opacity="0.6"/>
+                    <path d="M112,150 Q130,176 148,150 Z" fill="#F43F5E" stroke="#1E293B" stroke-width="2.8" stroke-linejoin="round"/>
+                </g>
+
+                <!-- =========================================================
+                     FRONT ROW PUPIL 2 (Mid-Left): Happy Malay Girl (No Hijab)
+                     ========================================================= -->
+                <g transform="translate(360, 4) scale(0.95)">
+                    <ellipse cx="130" cy="456" rx="64" ry="12" fill="#cbd5e1" opacity="0.65"/>
+                    <!-- Shoulder-Length Dark Hair Behind Head (No Headgear) -->
+                    <path d="M72,126 Q68,200 84,228 L176,228 Q192,200 188,126 Z" fill="#291D1A" stroke="#1E293B" stroke-width="3"/>
+                    <!-- Legs & White Socks & White Shoes -->
+                    <rect x="94" y="340" width="24" height="98" rx="8" fill="#E6B89C" stroke="#1E293B" stroke-width="3.5"/>
+                    <rect x="142" y="340" width="24" height="98" rx="8" fill="#E6B89C" stroke="#1E293B" stroke-width="3.5"/>
+                    <rect x="93" y="402" width="26" height="36" fill="#FFFFFF" stroke="#1E293B" stroke-width="3"/>
+                    <rect x="141" y="402" width="26" height="36" fill="#FFFFFF" stroke="#1E293B" stroke-width="3"/>
+                    <ellipse cx="105" cy="446" rx="20" ry="11" fill="#FFFFFF" stroke="#1E293B" stroke-width="3"/>
+                    <ellipse cx="155" cy="446" rx="20" ry="11" fill="#FFFFFF" stroke="#1E293B" stroke-width="3"/>
+                    <!-- Qifa Bright Blue PE Shorts -->
+                    <path d="M80,290 L180,290 L186,356 L133,356 L130,322 L127,356 L74,356 Z" fill="#0284C7" stroke="#1E293B" stroke-width="3.5" stroke-linejoin="round"/>
+                    <line x1="80" y1="302" x2="180" y2="302" stroke="#0369A1" stroke-width="3"/>
+                    <circle cx="166" cy="340" r="6" fill="#FFFFFF" stroke="#1E293B" stroke-width="2"/>
+                    <!-- White PE Polo T-shirt -->
+                    <path d="M80,196 L180,196 L180,290 L80,290 Z" fill="#FFFFFF" stroke="#1E293B" stroke-width="3.5" stroke-linejoin="round"/>
+                    <path d="M98,196 L130,224 L162,196 L146,196 L130,210 L114,196 Z" fill="#0284C7" stroke="#1E293B" stroke-width="2.5" stroke-linejoin="round"/>
+                    <line x1="130" y1="224" x2="130" y2="246" stroke="#1E293B" stroke-width="2.5"/>
+                    <rect x="142" y="226" width="26" height="8" rx="1.5" fill="#E2E8F0" stroke="#1E293B" stroke-width="1.8"/>
+                    <circle cx="155" cy="250" r="11" fill="#FFFFFF" stroke="#1E293B" stroke-width="2"/>
+                    <circle cx="155" cy="250" r="6.5" fill="#0284C7"/>
+                    <!-- Arms (Joyful Hands Up) -->
+                    <path d="M80,204 L52,258 L70,270 L94,226" fill="#FFFFFF" stroke="#1E293B" stroke-width="3.5" stroke-linejoin="round"/>
+                    <circle cx="60" cy="264" r="12" fill="#E6B89C" stroke="#1E293B" stroke-width="3"/>
+                    <path d="M180,204 L208,258 L190,270 L166,226" fill="#FFFFFF" stroke="#1E293B" stroke-width="3.5" stroke-linejoin="round"/>
+                    <circle cx="200" cy="264" r="12" fill="#E6B89C" stroke="#1E293B" stroke-width="3"/>
+                    <!-- Neck & Head -->
+                    <rect x="118" y="172" width="24" height="26" fill="#E6B89C" stroke="#1E293B" stroke-width="3"/>
+                    <circle cx="130" cy="128" r="54" fill="#E6B89C" stroke="#1E293B" stroke-width="3.5"/>
+                    <!-- Front Hair Bangs -->
+                    <path d="M74,126 Q74,64 130,64 Q186,64 186,126 Q170,104 156,118 Q142,96 130,116 Q118,96 104,118 Q90,104 74,126 Z" fill="#291D1A" stroke="#1E293B" stroke-width="2.5"/>
+                    <!-- Manga Eyes -->
+                    <ellipse cx="106" cy="130" rx="11" ry="13" fill="#1E293B"/>
+                    <circle cx="110" cy="125" r="4" fill="#FFFFFF"/>
+                    <circle cx="103" cy="135" r="2" fill="#FFFFFF"/>
+                    <ellipse cx="154" cy="130" rx="11" ry="13" fill="#1E293B"/>
+                    <circle cx="158" cy="125" r="4" fill="#FFFFFF"/>
+                    <circle cx="151" cy="135" r="2" fill="#FFFFFF"/>
+                    <ellipse cx="90" cy="146" rx="9" ry="4.5" fill="#FCA5A5" opacity="0.5"/>
+                    <ellipse cx="170" cy="146" rx="9" ry="4.5" fill="#FCA5A5" opacity="0.5"/>
+                    <path d="M112,150 Q130,176 148,150 Z" fill="#F43F5E" stroke="#1E293B" stroke-width="2.8" stroke-linejoin="round"/>
+                </g>
+
+                <!-- =========================================================
+                     FRONT ROW PUPIL 3 (Mid-Right): Giggling Eurasian/Chinese Girl
+                     ========================================================= -->
+                <g transform="translate(650, 2) scale(0.95)">
+                    <ellipse cx="130" cy="458" rx="64" ry="12" fill="#cbd5e1" opacity="0.65"/>
+                    <!-- Long Dark Hair Behind -->
+                    <path d="M72,126 Q64,205 78,240 L182,240 Q196,205 188,126 Z" fill="#1E293B" stroke="#1E293B" stroke-width="3"/>
+                    <!-- Legs & White Socks & Both White Shoes -->
+                    <rect x="94" y="340" width="24" height="98" rx="8" fill="#FDE2CC" stroke="#1E293B" stroke-width="3.5"/>
+                    <rect x="142" y="340" width="24" height="98" rx="8" fill="#FDE2CC" stroke="#1E293B" stroke-width="3.5"/>
+                    <rect x="93" y="402" width="26" height="36" fill="#FFFFFF" stroke="#1E293B" stroke-width="3"/>
+                    <rect x="141" y="402" width="26" height="36" fill="#FFFFFF" stroke="#1E293B" stroke-width="3"/>
+                    <!-- Both White Shoes -->
+                    <ellipse cx="105" cy="446" rx="20" ry="11" fill="#FFFFFF" stroke="#1E293B" stroke-width="3"/>
+                    <ellipse cx="155" cy="446" rx="20" ry="11" fill="#FFFFFF" stroke="#1E293B" stroke-width="3"/>
+                    <!-- Qifa Bright Blue PE Shorts -->
+                    <path d="M80,290 L180,290 L186,356 L133,356 L130,322 L127,356 L74,356 Z" fill="#0284C7" stroke="#1E293B" stroke-width="3.5" stroke-linejoin="round"/>
+                    <line x1="80" y1="302" x2="180" y2="302" stroke="#0369A1" stroke-width="3"/>
+                    <circle cx="166" cy="340" r="6" fill="#FFFFFF" stroke="#1E293B" stroke-width="2"/>
+                    <!-- White PE Polo T-shirt -->
+                    <path d="M80,196 L180,196 L180,290 L80,290 Z" fill="#FFFFFF" stroke="#1E293B" stroke-width="3.5" stroke-linejoin="round"/>
+                    <path d="M98,196 L130,224 L162,196 L146,196 L130,210 L114,196 Z" fill="#0284C7" stroke="#1E293B" stroke-width="2.5" stroke-linejoin="round"/>
+                    <line x1="130" y1="224" x2="130" y2="246" stroke="#1E293B" stroke-width="2.5"/>
+                    <rect x="142" y="226" width="26" height="8" rx="1.5" fill="#E2E8F0" stroke="#1E293B" stroke-width="1.8"/>
+                    <circle cx="155" cy="250" r="11" fill="#FFFFFF" stroke="#1E293B" stroke-width="2"/>
+                    <circle cx="155" cy="250" r="6.5" fill="#0284C7"/>
+                    <!-- Left Arm -->
+                    <path d="M80,204 L52,262 L72,272 L94,226" fill="#FFFFFF" stroke="#1E293B" stroke-width="3.5" stroke-linejoin="round"/>
+                    <circle cx="62" cy="268" r="12" fill="#FDE2CC" stroke="#1E293B" stroke-width="3"/>
+                    <!-- Right Arm (Giggling near cheek) -->
+                    <path d="M180,204 L212,240 L184,210" fill="#FFFFFF" stroke="#1E293B" stroke-width="3.5" stroke-linejoin="round"/>
+                    <circle cx="182" cy="186" r="12" fill="#FDE2CC" stroke="#1E293B" stroke-width="3"/>
+                    <!-- Head -->
+                    <rect x="118" y="172" width="24" height="26" fill="#FDE2CC" stroke="#1E293B" stroke-width="3"/>
+                    <circle cx="130" cy="128" r="54" fill="#FDE2CC" stroke="#1E293B" stroke-width="3.5"/>
+                    <path d="M74,126 Q74,64 130,64 Q186,64 186,126 Q170,104 156,118 Q142,96 130,116 Q118,96 104,118 Q90,104 74,126 Z" fill="#1E293B" stroke="#1E293B" stroke-width="2.5"/>
+                    <!-- Happy Giggling Closed Eyes -->
+                    <path d="M96,130 Q106,118 116,130" fill="none" stroke="#1E293B" stroke-width="3.5" stroke-linecap="round"/>
+                    <path d="M144,130 Q154,118 164,130" fill="none" stroke="#1E293B" stroke-width="3.5" stroke-linecap="round"/>
+                    <ellipse cx="90" cy="144" rx="9" ry="4.5" fill="#FCA5A5" opacity="0.65"/>
+                    <ellipse cx="170" cy="144" rx="9" ry="4.5" fill="#FCA5A5" opacity="0.65"/>
+                    <path d="M114,150 Q130,174 146,150 Z" fill="#F43F5E" stroke="#1E293B" stroke-width="2.8" stroke-linejoin="round"/>
+                </g>
+
+                <!-- =========================================================
+                     FRONT ROW PUPIL 4 (Far Right): Indian Boy (Matching PE Attire & White Shoes)
+                     ========================================================= -->
+                <g transform="translate(805, 0) scale(0.97)">
+                    <ellipse cx="130" cy="458" rx="64" ry="12" fill="#cbd5e1" opacity="0.65"/>
+                    <!-- Legs & White Socks & White Shoes -->
+                    <rect x="94" y="340" width="24" height="100" rx="8" fill="#8D5524" stroke="#1E293B" stroke-width="3.5"/>
+                    <rect x="142" y="340" width="24" height="100" rx="8" fill="#8D5524" stroke="#1E293B" stroke-width="3.5"/>
+                    <rect x="93" y="405" width="26" height="36" fill="#FFFFFF" stroke="#1E293B" stroke-width="3"/>
+                    <rect x="141" y="405" width="26" height="36" fill="#FFFFFF" stroke="#1E293B" stroke-width="3"/>
+                    <!-- White School Shoes -->
+                    <path d="M82,448 Q106,435 126,448 L126,460 L82,460 Z" fill="#FFFFFF" stroke="#1E293B" stroke-width="3"/>
+                    <path d="M136,448 Q160,435 180,448 L180,460 L136,460 Z" fill="#FFFFFF" stroke="#1E293B" stroke-width="3"/>
+                    <!-- Qifa Bright Blue PE Shorts with Waistband & Leg Emblem -->
+                    <path d="M80,290 L180,290 L186,356 L133,356 L130,322 L127,356 L74,356 Z" fill="#0284C7" stroke="#1E293B" stroke-width="3.5" stroke-linejoin="round"/>
+                    <line x1="80" y1="302" x2="180" y2="302" stroke="#0369A1" stroke-width="3"/>
+                    <circle cx="166" cy="340" r="6" fill="#FFFFFF" stroke="#1E293B" stroke-width="2"/>
+                    <!-- White PE Polo T-shirt -->
+                    <path d="M80,196 L180,196 L180,290 L80,290 Z" fill="#FFFFFF" stroke="#1E293B" stroke-width="3.5" stroke-linejoin="round"/>
+                    <!-- Matching Blue Polo Collar & Placket -->
+                    <path d="M98,196 L130,224 L162,196 L146,196 L130,210 L114,196 Z" fill="#0284C7" stroke="#1E293B" stroke-width="2.5" stroke-linejoin="round"/>
+                    <line x1="130" y1="224" x2="130" y2="246" stroke="#1E293B" stroke-width="2.5"/>
+                    <!-- Matching Name Tag & Round Qifa School Crest -->
+                    <rect x="142" y="226" width="26" height="8" rx="1.5" fill="#E2E8F0" stroke="#1E293B" stroke-width="1.8"/>
+                    <circle cx="155" cy="250" r="11" fill="#FFFFFF" stroke="#1E293B" stroke-width="2"/>
+                    <circle cx="155" cy="250" r="6.5" fill="#0284C7"/>
+                    <!-- Arms -->
+                    <path d="M80,204 L52,262 L72,272 L94,226" fill="#FFFFFF" stroke="#1E293B" stroke-width="3.5" stroke-linejoin="round"/>
+                    <circle cx="62" cy="268" r="12" fill="#8D5524" stroke="#1E293B" stroke-width="3"/>
+                    <path d="M180,204 L204,268 L184,278 L166,224" fill="#FFFFFF" stroke="#1E293B" stroke-width="3.5" stroke-linejoin="round"/>
+                    <circle cx="194" cy="276" r="12" fill="#8D5524" stroke="#1E293B" stroke-width="3"/>
+                    <!-- Neck & Head -->
+                    <rect x="118" y="172" width="24" height="26" fill="#8D5524" stroke="#1E293B" stroke-width="3"/>
+                    <circle cx="130" cy="128" r="54" fill="#8D5524" stroke="#1E293B" stroke-width="3.5"/>
+                    <!-- Short Curly/Neat Black Hair (No Headgear) -->
+                    <path d="M74,122 Q74,62 130,62 Q186,62 186,122 Q170,96 154,108 Q138,90 130,106 Q116,90 102,108 Q88,96 74,122 Z" fill="#111827" stroke="#1E293B" stroke-width="2.5"/>
+                    <!-- Expressive Manga Eyes -->
+                    <ellipse cx="106" cy="130" rx="11" ry="13" fill="#1E293B"/>
+                    <circle cx="110" cy="125" r="4" fill="#FFFFFF"/>
+                    <circle cx="103" cy="135" r="2" fill="#FFFFFF"/>
+                    <ellipse cx="154" cy="130" rx="11" ry="13" fill="#1E293B"/>
+                    <circle cx="158" cy="125" r="4" fill="#FFFFFF"/>
+                    <circle cx="151" cy="135" r="2" fill="#FFFFFF"/>
+                    <path d="M112,150 Q130,176 148,150 Z" fill="#F43F5E" stroke="#1E293B" stroke-width="2.8" stroke-linejoin="round"/>
+                </g>
+            </svg>
+        </div>
+    </main>
+
+</body>
+</html>
