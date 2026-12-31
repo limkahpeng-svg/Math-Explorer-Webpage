@@ -111,10 +111,10 @@
                     <div class="flex-shrink-0 w-12 h-12 rounded-xl bg-gradient-to-br from-indigo-500 to-blue-700 flex items-center justify-center text-white shadow-inner">
                         <!-- Geometry Compass Icon -->
                         <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                            <circle cx="12" cy="5" r="2"/>
-                            <path d="M10.5 6.8 5 20"/>
-                            <path d="M13.5 6.8 19 20"/>
-                            <path d="M7.5 14a7 7 0 0 0 9 0"/>
+                            <circle cx="12" cy="5" r="2.5"/>
+                            <path d="M10.5 7.2 5 20"/>
+                            <path d="M13.5 7.2 19 20"/>
+                            <path d="M6.8 14.5h10.4"/>
                         </svg>
                     </div>
                     <div class="text-left">
@@ -127,34 +127,48 @@
                     </div>
                 </a>
             </div>
-
         </div>
 
-        <!-- Centered New Button: Math Around Us -->
-        <div class="flex justify-center mt-5">
-            <a href="https://limkahpeng-svg.github.io/AI-Data-Centre-Design-/"
-               target="_blank"
-               rel="noopener noreferrer"
-               class="manipulative-btn group flex items-center gap-3.5 bg-white/90 backdrop-blur-md border-2 border-emerald-200 hover:border-emerald-500 rounded-2xl px-6 py-3.5 shadow-md w-full max-w-xs sm:w-auto">
+        <!-- Centered Action Icon Buttons -->
+        <div class="flex flex-wrap justify-center items-center gap-4 mt-7">
+            <!-- Math Around Us Icon Button (No extra contents) -->
+            <button type="button"
+                    id="mathAroundUsBtn"
+                    onclick="openMathAroundUsModal()"
+                    class="manipulative-btn group flex items-center gap-3.5 bg-white/90 backdrop-blur-md border-2 border-emerald-200 hover:border-emerald-500 rounded-2xl px-5 py-3.5 shadow-md cursor-pointer">
                 <div class="flex-shrink-0 w-12 h-12 rounded-xl bg-gradient-to-br from-emerald-400 to-teal-600 flex items-center justify-center text-white shadow-inner">
-                    <!-- Globe / Real-World Math Icon -->
+                    <!-- Globe Icon -->
                     <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                         <circle cx="12" cy="12" r="9"/>
-                        <path d="M3.6 9h16.8"/>
-                        <path d="M3.6 15h16.8"/>
+                        <path d="M3 12h18"/>
                         <path d="M12 3a14 14 0 0 1 0 18"/>
                         <path d="M12 3a14 14 0 0 0 0 18"/>
                     </svg>
                 </div>
-                <div class="text-left">
-                    <div class="font-display font-bold text-slate-800 group-hover:text-emerald-700 text-base leading-tight">
-                        Math Around Us
-                    </div>
-                    <div class="text-xs font-semibold text-emerald-600 mt-0.5">
-                        Explore Real-World Math
-                    </div>
+                <div class="font-display font-bold text-slate-800 group-hover:text-emerald-700 text-base leading-tight">
+                    Math Around Us
                 </div>
-            </a>
+            </button>
+
+            <!-- Trick or Treat Icon Button -->
+            <button type="button"
+                    id="trickOrTreatBtn"
+                    onclick="openTrickOrTreatModal()"
+                    class="manipulative-btn group flex items-center gap-3.5 bg-white/90 backdrop-blur-md border-2 border-amber-200 hover:border-orange-500 rounded-2xl px-5 py-3.5 shadow-md cursor-pointer">
+                <div class="flex-shrink-0 w-12 h-12 rounded-xl bg-gradient-to-br from-amber-400 to-orange-500 flex items-center justify-center text-white shadow-inner">
+                    <!-- Candy / Gift Icon -->
+                    <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M20 12v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8"/>
+                        <path d="M2 7h20v5H2z"/>
+                        <path d="M12 22V7"/>
+                        <path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/>
+                        <path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/>
+                    </svg>
+                </div>
+                <div class="font-display font-bold text-slate-800 group-hover:text-orange-600 text-base leading-tight">
+                    Trick or Treat
+                </div>
+            </button>
         </div>
     </header>
 
@@ -174,7 +188,7 @@
                 <!-- =========================================================
                      BACK ROW PUPIL 1 (Left-Center): Boy smiling joyfully
                      ========================================================= -->
-                <g transform="translate(275, -18) scale(0.86)">
+                <g transform="translate(20, 62) scale(0.80)">
                     <!-- Ground Shadow -->
                     <ellipse cx="130" cy="462" rx="52" ry="10" fill="#cbd5e1" opacity="0.55"/>
                     <!-- Legs & White Socks & White Shoes -->
@@ -218,7 +232,7 @@
                 <!-- =========================================================
                      BACK ROW PUPIL 2 (Right-Center): Girl with pigtails
                      ========================================================= -->
-                <g transform="translate(525, -20) scale(0.86)">
+                <g transform="translate(215, 62) scale(0.80)">
                     <ellipse cx="130" cy="462" rx="52" ry="10" fill="#cbd5e1" opacity="0.55"/>
                     <!-- Pigtails -->
                     <path d="M84,120 Q50,130 56,168 Q78,162 84,136 Z" fill="#5C3A21" stroke="#1E293B" stroke-width="3"/>
@@ -261,7 +275,7 @@
                 <!-- =========================================================
                      FRONT ROW PUPIL 1 (Far Left): Waving Chinese Boy
                      ========================================================= -->
-                <g transform="translate(175, 0) scale(0.97)">
+                <g transform="translate(410, 62) scale(0.80)">
                     <ellipse cx="130" cy="458" rx="64" ry="12" fill="#cbd5e1" opacity="0.65"/>
                     <!-- Legs & White Socks & White Shoes -->
                     <rect x="94" y="340" width="24" height="100" rx="8" fill="#FDE2CC" stroke="#1E293B" stroke-width="3.5"/>
@@ -312,7 +326,7 @@
                 <!-- =========================================================
                      FRONT ROW PUPIL 2 (Mid-Left): Happy Malay Girl (No Hijab)
                      ========================================================= -->
-                <g transform="translate(360, 4) scale(0.95)">
+                <g transform="translate(605, 62) scale(0.80)">
                     <ellipse cx="130" cy="456" rx="64" ry="12" fill="#cbd5e1" opacity="0.65"/>
                     <!-- Shoulder-Length Dark Hair Behind Head (No Headgear) -->
                     <path d="M72,126 Q68,200 84,228 L176,228 Q192,200 188,126 Z" fill="#291D1A" stroke="#1E293B" stroke-width="3"/>
@@ -359,7 +373,7 @@
                 <!-- =========================================================
                      FRONT ROW PUPIL 3 (Mid-Right): Giggling Eurasian/Chinese Girl
                      ========================================================= -->
-                <g transform="translate(650, 2) scale(0.95)">
+                <g transform="translate(800, 62) scale(0.80)">
                     <ellipse cx="130" cy="458" rx="64" ry="12" fill="#cbd5e1" opacity="0.65"/>
                     <!-- Long Dark Hair Behind -->
                     <path d="M72,126 Q64,205 78,240 L182,240 Q196,205 188,126 Z" fill="#1E293B" stroke="#1E293B" stroke-width="3"/>
@@ -403,7 +417,7 @@
                 <!-- =========================================================
                      FRONT ROW PUPIL 4 (Far Right): Indian Boy (Matching PE Attire & White Shoes)
                      ========================================================= -->
-                <g transform="translate(805, 0) scale(0.97)">
+                <g transform="translate(995, 62) scale(0.80)">
                     <ellipse cx="130" cy="458" rx="64" ry="12" fill="#cbd5e1" opacity="0.65"/>
                     <!-- Legs & White Socks & White Shoes -->
                     <rect x="94" y="340" width="24" height="100" rx="8" fill="#8D5524" stroke="#1E293B" stroke-width="3.5"/>
@@ -448,6 +462,189 @@
             </svg>
         </div>
     </main>
+
+    <!-- Modal for Math Around Us Resources -->
+    <div id="mathAroundUsModal"
+         class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4"
+         onclick="if(event.target === this) closeMathAroundUsModal()">
+        <div class="bg-white rounded-3xl shadow-2xl border-2 border-emerald-200 w-full max-w-lg overflow-hidden animate-fade-in">
+            <!-- Modal Header -->
+            <div class="bg-gradient-to-r from-emerald-500 to-teal-600 px-6 py-4 flex items-center justify-between text-white">
+                <div class="flex items-center gap-3">
+                    <div class="w-9 h-9 rounded-xl bg-white/20 flex items-center justify-center">
+                        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="9"/>
+                            <path d="M3 12h18"/>
+                            <path d="M12 3a14 14 0 0 1 0 18"/>
+                            <path d="M12 3a14 14 0 0 0 0 18"/>
+                        </svg>
+                    </div>
+                    <h2 class="font-display text-xl font-bold tracking-wide">Math Around Us</h2>
+                </div>
+                <button type="button"
+                        onclick="closeMathAroundUsModal()"
+                        aria-label="Close modal"
+                        class="w-8 h-8 rounded-full bg-white/20 hover:bg-white/30 flex items-center justify-center transition-colors cursor-pointer">
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="18" y1="6" x2="6" y2="18"/>
+                        <line x1="6" y1="6" x2="18" y2="18"/>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Modal Body: Resource Tabs -->
+            <div class="p-6 flex flex-col gap-3.5 bg-slate-50">
+                <!-- Tab 1: AI Data Centre Design -->
+                <a href="https://limkahpeng-svg.github.io/AI-Data-Centre-Design-/"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="group flex items-center gap-4 bg-white border-2 border-slate-200 hover:border-emerald-500 rounded-2xl p-4 shadow-sm hover:shadow-md transition-all">
+                    <div class="flex-shrink-0 w-11 h-11 rounded-xl bg-emerald-100 text-emerald-700 group-hover:bg-emerald-500 group-hover:text-white flex items-center justify-center transition-colors">
+                        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="2" y="3" width="20" height="8" rx="2" ry="2"/>
+                            <rect x="2" y="13" width="20" height="8" rx="2" ry="2"/>
+                            <line x1="6" y1="7" x2="6.01" y2="7"/>
+                            <line x1="6" y1="17" x2="6.01" y2="17"/>
+                        </svg>
+                    </div>
+                    <div class="flex-grow">
+                        <div class="font-display font-bold text-slate-800 group-hover:text-emerald-700 text-base leading-snug">
+                            AI Data Centre Design
+                        </div>
+                    </div>
+                    <svg class="w-5 h-5 text-slate-400 group-hover:text-emerald-600 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+                        <polyline points="15 3 21 3 21 9"/>
+                        <line x1="10" y1="14" x2="21" y2="3"/>
+                    </svg>
+                </a>
+
+                <!-- Tab 2: Time Zone Hoppers -->
+                <a href="https://github.com/user-attachments/assets/d5bf9481-5007-4d1e-9723-f3e3e25f516b"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="group flex items-center gap-4 bg-white border-2 border-slate-200 hover:border-indigo-500 rounded-2xl p-4 shadow-sm hover:shadow-md transition-all">
+                    <div class="flex-shrink-0 w-11 h-11 rounded-xl bg-indigo-100 text-indigo-700 group-hover:bg-indigo-500 group-hover:text-white flex items-center justify-center transition-colors">
+                        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="10"/>
+                            <path d="M2 12h20"/>
+                            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+                        </svg>
+                    </div>
+                    <div class="flex-grow">
+                        <div class="font-display font-bold text-slate-800 group-hover:text-indigo-700 text-base leading-snug">
+                            Time Zone Hoppers
+                        </div>
+                    </div>
+                    <svg class="w-5 h-5 text-slate-400 group-hover:text-indigo-600 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+                        <polyline points="15 3 21 3 21 9"/>
+                        <line x1="10" y1="14" x2="21" y2="3"/>
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal for Trick or Treat Resources -->
+    <div id="trickOrTreatModal"
+         class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4"
+         onclick="if(event.target === this) closeTrickOrTreatModal()">
+        <div class="bg-white rounded-3xl shadow-2xl border-2 border-amber-200 w-full max-w-lg overflow-hidden animate-fade-in">
+            <!-- Modal Header -->
+            <div class="bg-gradient-to-r from-amber-400 to-orange-500 px-6 py-4 flex items-center justify-between text-white">
+                <div class="flex items-center gap-3">
+                    <div class="w-9 h-9 rounded-xl bg-white/20 flex items-center justify-center">
+                        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M20 12v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8"/>
+                            <path d="M2 7h20v5H2z"/>
+                            <path d="M12 22V7"/>
+                            <path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/>
+                            <path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/>
+                        </svg>
+                    </div>
+                    <h2 class="font-display text-xl font-bold tracking-wide">Trick or Treat</h2>
+                </div>
+                <button type="button"
+                        onclick="closeTrickOrTreatModal()"
+                        aria-label="Close modal"
+                        class="w-8 h-8 rounded-full bg-white/20 hover:bg-white/30 flex items-center justify-center transition-colors cursor-pointer">
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="18" y1="6" x2="6" y2="18"/>
+                        <line x1="6" y1="6" x2="18" y2="18"/>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Modal Body: Resource Tabs -->
+            <div class="p-6 flex flex-col gap-3.5 bg-slate-50">
+                <!-- Tab 1: The 100-Gap Trick -->
+                <a href="https://github.com/user-attachments/assets/92a22515-f8a0-4f48-8719-369e0ada7e95"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="group flex items-center gap-4 bg-white border-2 border-slate-200 hover:border-orange-500 rounded-2xl p-4 shadow-sm hover:shadow-md transition-all">
+                    <div class="flex-shrink-0 w-11 h-11 rounded-xl bg-amber-100 text-orange-600 group-hover:bg-orange-500 group-hover:text-white flex items-center justify-center transition-colors">
+                        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polygon points="5 3 19 12 5 21 5 3"/>
+                        </svg>
+                    </div>
+                    <div class="flex-grow">
+                        <div class="font-display font-bold text-slate-800 group-hover:text-orange-600 text-base leading-snug">
+                            The 100-Gap Trick
+                        </div>
+                    </div>
+                    <svg class="w-5 h-5 text-slate-400 group-hover:text-orange-500 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+                        <polyline points="15 3 21 3 21 9"/>
+                        <line x1="10" y1="14" x2="21" y2="3"/>
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Toggle Script -->
+    <script>
+        function openMathAroundUsModal() {
+            const modal = document.getElementById('mathAroundUsModal');
+            if (modal) {
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+            }
+        }
+
+        function closeMathAroundUsModal() {
+            const modal = document.getElementById('mathAroundUsModal');
+            if (modal) {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }
+        }
+
+        function openTrickOrTreatModal() {
+            const modal = document.getElementById('trickOrTreatModal');
+            if (modal) {
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+            }
+        }
+
+        function closeTrickOrTreatModal() {
+            const modal = document.getElementById('trickOrTreatModal');
+            if (modal) {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }
+        }
+
+        // Allow closing the modals with the Escape key
+        document.addEventListener('keydown', function (event) {
+            if (event.key === 'Escape') {
+                closeMathAroundUsModal();
+                closeTrickOrTreatModal();
+            }
+        });
+    </script>
 
 </body>
 </html>
